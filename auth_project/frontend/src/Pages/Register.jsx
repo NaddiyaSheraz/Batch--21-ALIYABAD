@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../services/api";
+import GoogleLoginButton from "../Components/GoogleLoginButton.jsx";
+
 
 function Register() {
   const navigate = useNavigate();
@@ -58,6 +60,8 @@ function Register() {
         </button>
       </form>
       <p>{message}</p>
+
+      <GoogleLoginButton />
 
       <Link to="/login">Already have an account? Login</Link>
     </div>

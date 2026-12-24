@@ -8,10 +8,8 @@ import {
   getProfile
 } from "../Controllers/authController.js";
 
-import {
-  uploadProfileImage
-} from "../Controllers/useController.js";
-
+import {uploadProfileImage} from "../Controllers/useController.js";
+import {googleLogin} from "../Controllers/googleAuthController.js";
 import authMiddleware from "../middleware/authMiddleware.js";
 import upload from "../middleware/upload.js";
 
@@ -30,5 +28,7 @@ router.put(
   upload.single("image"),
   uploadProfileImage
 );
+// Google Login
+router.post("/google", googleLogin);
 
 export default router;

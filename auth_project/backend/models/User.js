@@ -14,7 +14,7 @@ const userSchema = new mongoose.Schema({
 
   password: {
     type: String,
-    required: true,
+    required: false,
     select: false
   },
 
@@ -28,9 +28,19 @@ const userSchema = new mongoose.Schema({
   cloudinaryPublicId: {
     type: String,
     default: ""
-  }
+  },
+
+  //google auth provider
+  authProvider: {
+      type: String,
+      enum: ["local", "google"],
+      default: "local",
+    },
+    googleId: { type: String, unique: true, sparse: true }, // Add this line
+    profilePicture: { type: String }, // Add this line if not already there
 
 }, { timestamps: true });
+
 
 const User = mongoose.model("User", userSchema);
 console.log("Collection Name:", User.collection.name);

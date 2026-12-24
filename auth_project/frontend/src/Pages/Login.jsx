@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-
+import GoogleLoginButton from "../Components/GoogleLoginButton.jsx";
 import api from "../services/api";
 import { useAuth } from "../Context/AuthContext.jsx";
 
@@ -59,6 +59,8 @@ function Login() {
       </form>
 
       <p>{message}</p>
+
+      <GoogleLoginButton />
 
       <Link to="/register">Create an account</Link>
     </div>
